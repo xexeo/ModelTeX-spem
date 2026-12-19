@@ -1,0 +1,18 @@
+\documentclass[a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{modeltex-spem}
+\begin{document}
+\section*{Code review process}
+\noindent\spemfit{\input{examples/review-body.tex}}
+
+\section*{Reusable method content}
+\noindent\spemfit{%
+  \begin{spemdiagram}
+    \SPEMTaskUse{review}{Review patch A}
+    \SPEMTaskDefinition[right=15mm of review]{task}{Review a patch}
+    \SPEMRoleDefinition[below=10mm of task]{role}{Reviewer}
+    \SPEMWorkProductDefinition[below=10mm of review]{record}{Review record}
+    \SPEMTrace{review.e}{task.w}
+  \end{spemdiagram}}
+\end{document}

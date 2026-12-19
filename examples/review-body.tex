@@ -1,0 +1,12 @@
+\begin{spemdiagram}
+  \SPEMTaskUse{review}{Review the patch}
+  \SPEMRoleUse[above=11mm of review]{reviewer}{Reviewer}
+  \SPEMWorkProductUse[left=14mm of review]{patch}{Submitted patch}
+  \SPEMWorkProductUse[right=14mm of review]{record}{Review record}
+  \SPEMMilestone[below=11mm of review]{decision}{Decision recorded}
+  \SPEMBreakdown{review-process}{Code review}{(reviewer)(patch)(record)(decision)}
+  \SPEMPerforms[label pos=e]{reviewer.s}{review.n}
+  \SPEMInput{patch.e}{review.w}
+  \SPEMOutput{review.e}{record.w}
+  \SPEMSequence[label pos=e]{review.s}{decision.n}
+\end{spemdiagram}

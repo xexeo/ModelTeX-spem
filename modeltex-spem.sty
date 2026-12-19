@@ -1,0 +1,101 @@
+%%
+%% This is file `modeltex-spem.sty',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% modeltex-spem.dtx  (with options: `package')
+%% Copyright (C) 2026 Geraldo Xexeo. LPPL 1.3c or later.
+%% Generated file. Edit modeltex-spem.dtx.
+\NeedsTeXFormat{LaTeX2e}[2020-10-01]
+\ProvidesPackage{modeltex-spem}[2026/12/19 v0.1.0 SPEM 2.0 diagrams with TikZ]
+\RequirePackage{modeltex-base}[2026/12/19]
+\usetikzlibrary{backgrounds,fit}
+\definecolor{spemInk}{HTML}{263851}
+\definecolor{spemMethod}{HTML}{EDF1FA}
+\definecolor{spemWork}{HTML}{EEF6F1}
+\definecolor{spemPaper}{HTML}{FFF5E3}
+
+\tikzset{
+  spem element/.style={modeltex node,draw=spemInk,text width=30mm,
+    minimum height=11mm,fill=white,align=center},
+  spem definition/.style={spem element,fill=spemMethod},
+  spem use/.style={spem element,rounded corners=2pt,fill=spemWork},
+  spem task definition/.style={spem definition},
+  spem role definition/.style={spem definition},
+  spem work product definition/.style={spem definition},
+  spem task use/.style={spem use},
+  spem role use/.style={spem use},
+  spem work product use/.style={spem use,fill=spemPaper},
+  spem activity/.style={spem use},
+  spem process/.style={spem element,thick},
+  spem milestone/.style={spem element,thick,rounded corners=2pt,fill=spemMethod},
+  spem guidance/.style={spem element,fill=spemPaper},
+  spem breakdown/.style={draw=spemInk,rounded corners=3pt,
+    inner sep=6mm,fill=spemMethod!40},
+  spem input/.style={draw=spemInk},
+  spem output/.style={draw=spemInk},
+  spem performer/.style={draw=spemInk,densely dotted,-},
+  spem trace/.style={draw=spemInk,dashed,-{Stealth[open,length=2.2mm]}},
+  spem sequence/.style={draw=spemInk,dashed},
+}
+
+\NewDocumentEnvironment{spemdiagram}{O{}}
+  {\begin{tikzpicture}[node distance=10mm,#1]}
+  {\end{tikzpicture}}
+\NewDocumentCommand\spemfit{O{\linewidth} m}{\diagramfit[#1]{#2}}
+
+\newcommand\spem@node[5]{%
+  \modeltexNode[#1,#3]{#4}{\textit{\scriptsize #2}\\#5}}
+\NewDocumentCommand\SPEMTaskDefinition{O{} m m}
+  {\spem@node{spem task definition}{task definition}{#1}{#2}{#3}}
+\NewDocumentCommand\SPEMRoleDefinition{O{} m m}
+  {\spem@node{spem role definition}{role definition}{#1}{#2}{#3}}
+\NewDocumentCommand\SPEMWorkProductDefinition{O{} m m}
+  {\spem@node{spem work product definition}{work product definition}{#1}{#2}{#3}}
+\NewDocumentCommand\SPEMTaskUse{O{} m m}
+  {\spem@node{spem task use}{task use}{#1}{#2}{#3}}
+\NewDocumentCommand\SPEMRoleUse{O{} m m}
+  {\spem@node{spem role use}{role use}{#1}{#2}{#3}}
+\NewDocumentCommand\SPEMWorkProductUse{O{} m m}
+  {\spem@node{spem work product use}{work product use}{#1}{#2}{#3}}
+\NewDocumentCommand\SPEMActivity{O{} m m}
+  {\spem@node{spem activity}{activity}{#1}{#2}{#3}}
+\NewDocumentCommand\SPEMProcess{O{} m m}
+  {\spem@node{spem process}{process}{#1}{#2}{#3}}
+\NewDocumentCommand\SPEMMilestone{O{} m m}
+  {\spem@node{spem milestone}{milestone}{#1}{#2}{#3}}
+\NewDocumentCommand\SPEMGuidance{O{} m m}
+  {\spem@node{spem guidance}{guidance}{#1}{#2}{#3}}
+
+\NewDocumentCommand\SPEMBreakdown{O{} m m m}{%
+  \begin{scope}[on background layer]
+    \node[spem breakdown,fit={#4},label={above:{#3}},#1] (#2) {};
+  \end{scope}}
+\newcommand\spem@link[5]{%
+  \begingroup
+  \tikzset{modeltex link/.append style={#1},
+    modeltex label/.append style={fill=white}}
+  \modeltexLink[#2]{#3}{#4}{#5}%
+  \endgroup}
+\NewDocumentCommand\SPEMInput{O{} m m}
+  {\spem@link{spem input}{#1}{#2}{#3}{input}}
+\NewDocumentCommand\SPEMOutput{O{} m m}
+  {\spem@link{spem output}{#1}{#2}{#3}{output}}
+\NewDocumentCommand\SPEMPerforms{O{} m m}
+  {\spem@link{spem performer}{#1}{#2}{#3}{performs}}
+\NewDocumentCommand\SPEMTrace{O{} m m}
+  {\spem@link{spem trace}{#1}{#2}{#3}{trace}}
+\def\spem@sequence@finishToStart{FS}
+\def\spem@sequence@finishToFinish{FF}
+\def\spem@sequence@startToStart{SS}
+\def\spem@sequence@startToFinish{SF}
+\NewDocumentCommand\SPEMSequence{O{} m m O{finishToStart}}{%
+  \@ifundefined{spem@sequence@#4}{%
+    \PackageError{modeltex-spem}{Unknown work sequence kind '#4'}%
+      {Use finishToStart, finishToFinish, startToStart or startToFinish.}%
+  }{%
+    \spem@link{spem sequence}{#1}{#2}{#3}{\csname spem@sequence@#4\endcsname}}}
+\endinput
+%%
+%% End of file `modeltex-spem.sty'.
