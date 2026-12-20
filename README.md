@@ -1,21 +1,23 @@
 # ModelTeX-spem
 
-O ModelTeX-spem desenha processos de engenharia de software e sistemas em LaTeX/TikZ. A versão 0.2.0 usa conceitos do [SPEM 2.0 da OMG](https://www.omg.org/spec/SPEM/2.0/PDF).
+O ModelTeX-spem desenha processos de engenharia de software e sistemas em LaTeX/TikZ. A versão 0.3.0 inclui exemplos das cinco vistas de processo do capítulo 15 e comandos para a apresentação com palavras-chave do perfil UML. [SPEM 2.0 da OMG](https://www.omg.org/spec/SPEM/2.0/PDF)
 
-[Manual em PDF](docs/manual.pdf) · [Exemplo em PDF](docs/demo.pdf) · [Código do exemplo](examples/demo.tex)
+[Guia em português](GUIA-PT.md) · [Manual completo em PDF](docs/manual.pdf) · [Exemplos em PDF](docs/demo.pdf) · [Matriz de cobertura](COBERTURA.md)
 
 ## Cobertura
 
-| Parte do SPEM 2.0 | Cobertura da versão 0.2.0 |
+| Parte do SPEM 2.0 | Recursos disponíveis na versão 0.3.0 |
 | --- | --- |
-| Conteúdo de método, capítulo 12 | Definições reutilizáveis de tarefa, papel e produto de trabalho |
+| Conteúdo gerenciado e de método, capítulos 11–12 | Definições reutilizáveis de tarefa, papel e produto, categorias, orientações, etapas, qualificações e ferramentas |
 | Estrutura de processo, capítulo 9 | Processos, atividades, marcos, enquadramento de decomposição e quatro tipos de sequência de trabalho |
 | Processos com métodos, capítulo 13 | Usos de tarefa, papel e produto de trabalho, entradas, saídas, participantes e traços entre usos e definições |
 | Elementos comuns, capítulo 8 | Orientações representadas como nós |
-| Vistas de processo, capítulo 15 | Exemplos de equipe, responsabilidades e dependência entre produtos de trabalho |
-| Plug-in base, capítulo 18 | Fase e iteração como tipos de atividade |
+| Plug-ins e componentes, capítulo 14 | Bibliotecas, configurações, dependências, relações de variabilidade, componentes e portas de produtos de trabalho |
+| Vistas de processo, capítulo 15 | Fluxo de trabalho, detalhe de atividade, dependência entre produtos, equipe e montagem de componentes |
+| Plug-in base, capítulo 18 | Tipos de atividade, categoria, orientação e produto de trabalho |
+| Perfil UML, anexo A | Nós com palavras-chave, associações, dependências, generalizações e sequência pelo predecessor |
 
-Os diagramas são representações para documentação. A execução do processo, a validação do metamodelo, a importação de XMI e a cobertura completa do perfil UML ficam fora desta versão.
+O pacote desenha diagramas para documentação. A matriz de cobertura distingue os desenhos suportados dos requisitos de validação, intercâmbio e execução de um ambiente de modelagem SPEM.
 
 ## Instalação e exemplo
 
@@ -42,11 +44,5 @@ Execute os comandos na raiz do repositório, com a dependência ModelTeX-base di
     lualatex -jobname=demo-luatex examples/demo.tex
     lualatex modeltex-spem.dtx
     lualatex modeltex-spem.dtx
-
-## Próximos incrementos do SPEM
-
-1. Acrescentar etapas, tipos de orientação e categorias do conteúdo de método.
-2. Ampliar a representação de processos com fases, iterações, equipes e responsabilidade por produtos de trabalho.
-3. Verificar a notação do perfil UML da OMG em exemplos separados, incluindo o sentido das dependências.
 
 Licença [LPPL 1.3c ou posterior](LICENSE.md).

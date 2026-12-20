@@ -1,0 +1,15 @@
+\begin{spemdiagram}
+  \SPEMWorkflowStart{start}
+  \SPEMTaskUse[right=10mm of start]{review}{Review patch}
+  \SPEMWorkflowDecision[right=15mm of review]{decision}
+  \SPEMTaskUse[above right=11mm and 16mm of decision]{accept}{Record approval}
+  \SPEMTaskUse[below right=11mm and 16mm of decision]{revise}{Request changes}
+  \SPEMWorkflowFinal[right=14mm of accept]{approved}
+  \SPEMWorkflowFinal[right=14mm of revise]{changes}
+  \SPEMControlFlow{start.e}{review.w}
+  \SPEMControlFlow{review.e}{decision.w}
+  \SPEMControlFlow{decision.n}{accept.w}[accepted]
+  \SPEMControlFlow[label pos=s]{decision.s}{revise.w}[changes needed]
+  \SPEMControlFlow{accept.e}{approved.w}
+  \SPEMControlFlow{revise.e}{changes.w}
+\end{spemdiagram}

@@ -5,7 +5,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{modeltex-spem}
-\usepackage{hyperref}
+\usepackage[hyperindex=false]{hyperref}
 \usepackage{fvextra}
 \DefineVerbatimEnvironment{modeltexmanualcode}{Verbatim}
   {fontsize=\small,breaklines,breakanywhere,numbers=left,xleftmargin=2em}
@@ -18,7 +18,7 @@
 % \fi
 % \title{\textsf{modeltex-spem}\\\large Software and systems process engineering diagrams}
 % \author{Geraldo Xexéo}
-% \date{Version 0.2.0}
+% \date{Version 0.3.0}
 % \maketitle
 % \tableofcontents
 %
@@ -96,6 +96,16 @@
 % \noindent\spemfit{\input{examples/review-body.tex}}
 % \VerbatimInput[fontsize=\footnotesize,breaklines,breakanywhere]{examples/review-body.tex}
 %
+% \section{Workflow view}
+% The workflow shows what to do after a review. Draw the initial and
+% final nodes with \cs{SPEMWorkflowStart} and \cs{SPEMWorkflowFinal}.
+% \cs{SPEMWorkflowDecision} draws a diamond. Give each alternative a
+% guard as the optional argument after the two endpoints of
+% \cs{SPEMControlFlow}. The same diamond can show a merge.
+% \cs{SPEMWorkflowBar} draws a fork or join bar.
+% \par\medskip
+% \noindent\spemfit{\input{examples/workflow-body.tex}}
+%
 % \section{Team and responsibility view}
 % Use \cs{SPEMTeamRole} from the team profile to each role use. Use
 % \cs{SPEMResponsibleFor} between a role use and a work product use.
@@ -112,20 +122,78 @@
 % \par\medskip
 % \noindent\spemfit{\input{examples/dependency-body.tex}}
 %
-% \section{References}
-% The \href{https://www.omg.org/spec/SPEM/2.0/PDF}{OMG SPEM 2.0 specification}
-% defines role and responsibility assignments in Chapter~9, adds team
-% profiles in Chapter~13 and illustrates the diagram views in Chapter~15.
-% Chapters~11--12 introduce method content, and Chapter~18 defines the
-% activity kinds used by the base plug-in.
+% \section{Process components}
+% Draw each component or its use. Place a work product port on a
+% component boundary using its TikZ anchor. Then link the two ports and
+% optionally label their connection with the work product name.
+% Discuss separately whether the required and provided products have
+% compatible definitions and states.
+% \par\medskip
+% \noindent\spemfit{\input{examples/component-body.tex}}
+% \VerbatimInput[fontsize=\footnotesize,breaklines,breakanywhere]{examples/component-body.tex}
+%
+% \section{Method content and the base plug-in}
+% Use \cs{SPEMElement} with a class or a base plug-in kind to explain or
+% document work. The first required argument is a registered name such as
+% \texttt{TaskDefinition} or \texttt{Checklist}. The remaining arguments
+% are the node identifier and its display text.
+% \par\medskip
+% \noindent\spemfit{\input{examples/method-body.tex}}
+%
+% The activity kinds cover phases, iterations and reusable process
+% patterns. Choose a category for classification, such as a discipline
+% or role set. Choose guidance for supporting information, such as a
+% checklist for a review. An artifact, deliverable or outcome identifies
+% the kind of work product being described.
+%
+% \section{UML profile presentation}
+% \cs{SPEMProfileElement} takes the same arguments as \cs{SPEMElement}
+% and uses a rectangular node with a guillemet-delimited keyword.
+% Use \cs{SPEMRelation} with a registered relationship name such as
+% \texttt{BasePlugin}. Give the source first and the target second.
+% An optional argument after the target adds a tag or qualification.
+%
+% \cs{SPEMProfileSequence} takes the predecessor first and the
+% successor second, like \cs{SPEMSequence}. Its arrow is a UML dependency
+% from the successor to the predecessor. The label shows the predecessor
+% keyword and the type of dependency. The preceding workflow examples
+% use the visual order of work.
+% \par\medskip
+% \noindent\spemfit{\input{examples/profile-body.tex}}
+% \VerbatimInput[fontsize=\footnotesize,breaklines,breakanywhere]{examples/profile-body.tex}
+%
+% \section{Validation}
+% Build the implementation with DocStrip. Compile \texttt{examples/demo.tex}
+% with pdfLaTeX and LuaLaTeX. Check that the five diagram views can be read
+% without the source and that the profile dependency points to its supplier.
+% The repository's coverage table lists the supported commands by clause.
+% Chapter~2 defines conformance points for modeling tools. ModelTeX draws
+% diagrams, and the verification here covers LaTeX rendering and the
+% documented graphical conventions.
+%
+% \addcontentsline{toc}{section}{References}
+% \begin{thebibliography}{9}
+% \bibitem{spem} Object Management Group. \emph{Software and Systems
+% Process Engineering Meta-Model}, version~2.0, formal/08-04-01, 2008.
+% \href{https://www.omg.org/spec/SPEM/2.0/PDF}{Specification}.
+% Chapter~6 introduces the method, chapters~8--14 define the metamodel,
+% Chapter~15 illustrates the views, Chapter~18 describes the base plug-in,
+% and Annex~A lists the UML profile stereotypes.
+% \bibitem{spemfiles} Object Management Group. \emph{SPEM 2.0 normative
+% machine-readable files}. \href{https://www.omg.org/spec/SPEM/2.0}
+% {CMOF metamodels and base plug-in profile}.
+% \bibitem{uml} Object Management Group. \emph{Unified Modeling Language},
+% version~2.5.1. \href{https://www.omg.org/spec/UML/2.5.1}
+% {Specification and UML profile context}.
+% \end{thebibliography}
 %
 % \section{Implementation}
 %    \begin{modeltexmanualcode}
 %<*package>
 \NeedsTeXFormat{LaTeX2e}[2020-10-01]
-\ProvidesPackage{modeltex-spem}[2026/12/20 v0.2.0 SPEM 2.0 diagrams with TikZ]
+\ProvidesPackage{modeltex-spem}[2026/12/20 v0.3.0 SPEM 2.0 diagrams with TikZ]
 \RequirePackage{modeltex-base}[2026/12/19]
-\usetikzlibrary{backgrounds,fit}
+\usetikzlibrary{backgrounds,fit,shapes.geometric}
 \definecolor{spemInk}{HTML}{263851}
 \definecolor{spemMethod}{HTML}{EDF1FA}
 \definecolor{spemWork}{HTML}{EEF6F1}
@@ -147,6 +215,20 @@
   spem milestone/.style={spem element,thick,rounded corners=2pt,fill=spemMethod},
   spem guidance/.style={spem element,fill=spemPaper},
   spem team profile/.style={spem element,fill=spemMethod,thick},
+  spem process component/.style={spem element,minimum width=40mm,
+    minimum height=16mm,fill=spemMethod},
+  spem work product port/.style={draw=spemInk,fill=white,
+    rectangle,minimum size=2.6mm,inner sep=0pt,outer sep=0pt},
+  spem profile element/.style={spem element},
+  spem library/.style={spem element,fill=spemMethod,thick},
+  spem workflow start/.style={circle,fill=spemInk,minimum size=3.2mm,
+    inner sep=0pt},
+  spem workflow final/.style={circle,draw=spemInk,fill=spemInk,
+    double=white,double distance=1pt,minimum size=3.2mm,inner sep=0pt},
+  spem workflow decision/.style={diamond,aspect=1.25,draw=spemInk,
+    fill=white,minimum size=5mm,inner sep=0pt},
+  spem workflow bar/.style={rectangle,fill=spemInk,
+    minimum width=16mm,minimum height=1.2mm,inner sep=0pt},
   spem breakdown/.style={draw=spemInk,rounded corners=3pt,
     inner sep=6mm,fill=spemMethod!40},
   spem input/.style={draw=spemInk},
@@ -157,6 +239,10 @@
   spem team role/.style={draw=spemInk,-},
   spem responsibility/.style={draw=spemInk,densely dotted,-},
   spem product dependency/.style={draw=spemInk,dashed,-{Stealth[open,length=2.2mm]}},
+  spem profile dependency/.style={draw=spemInk,dashed,-{Straight Barb[length=2.2mm]}},
+  spem generalization/.style={draw=spemInk,-{Triangle[open,length=2.8mm]}},
+  spem composition/.style={draw=spemInk,{Diamond[length=2.4mm]}-},
+  spem aggregation/.style={draw=spemInk,{Diamond[open,length=2.4mm]}-},
 }
 
 \NewDocumentEnvironment{spemdiagram}{O{}}
@@ -192,6 +278,21 @@
   {\spem@node{spem milestone}{milestone}{#1}{#2}{#3}}
 \NewDocumentCommand\SPEMGuidance{O{} m m}
   {\spem@node{spem guidance}{guidance}{#1}{#2}{#3}}
+\NewDocumentCommand\SPEMProcessComponent{O{} m m}
+  {\spem@node{spem process component}{process component}{#1}{#2}{#3}}
+\NewDocumentCommand\SPEMProcessComponentUse{O{} m m}
+  {\spem@node{spem process component}{process component use}{#1}{#2}{#3}}
+\NewDocumentCommand\SPEMWorkProductPort{O{} m m}{%
+  \node[spem work product port,
+    label={above:{\scriptsize #3}},#1] (#2) {};}
+\NewDocumentCommand\SPEMWorkflowStart{O{} m}
+  {\node[spem workflow start,#1] (#2) {};}
+\NewDocumentCommand\SPEMWorkflowFinal{O{} m}
+  {\node[spem workflow final,#1] (#2) {};}
+\NewDocumentCommand\SPEMWorkflowDecision{O{} m}
+  {\node[spem workflow decision,#1] (#2) {};}
+\NewDocumentCommand\SPEMWorkflowBar{O{} m}
+  {\node[spem workflow bar,#1] (#2) {};}
 
 \NewDocumentCommand\SPEMBreakdown{O{} m m m}{%
   \begin{scope}[on background layer]
@@ -217,16 +318,157 @@
   {\spem@link{spem product dependency}{#1}{#2}{#3}{depends on}}
 \NewDocumentCommand\SPEMTrace{O{} m m}
   {\spem@link{spem trace}{#1}{#2}{#3}{trace}}
+\NewDocumentCommand\SPEMConnectPorts{O{} m m O{}}
+  {\spem@link{spem team role}{#1}{#2}{#3}{#4}}
+\NewDocumentCommand\SPEMControlFlow{O{} m m o}{%
+  \IfNoValueTF{#4}
+    {\spem@link{spem output}{#1}{#2}{#3}{}}
+    {\spem@link{spem output}{#1}{#2}{#3}{[#4]}}}
 \def\spem@sequence@finishToStart{FS}
 \def\spem@sequence@finishToFinish{FF}
 \def\spem@sequence@startToStart{SS}
 \def\spem@sequence@startToFinish{SF}
-\NewDocumentCommand\SPEMSequence{O{} m m O{finishToStart}}{%
-  \@ifundefined{spem@sequence@#4}{%
-    \PackageError{modeltex-spem}{Unknown work sequence kind '#4'}%
+\newcommand\spem@withsequence[2]{%
+  \@ifundefined{spem@sequence@#1}{%
+    \PackageError{modeltex-spem}{Unknown work sequence kind '#1'}%
       {Use finishToStart, finishToFinish, startToStart or startToFinish.}%
-  }{%
+  }{#2}}
+\NewDocumentCommand\SPEMSequence{O{} m m O{finishToStart}}{%
+  \spem@withsequence{#4}{%
     \spem@link{spem sequence}{#1}{#2}{#3}{\csname spem@sequence@#4\endcsname}}}
+\newcommand*{\spem@openquote}{\ensuremath{\langle\!\langle}}
+\newcommand*{\spem@closequote}{\ensuremath{\rangle\!\rangle}}
+\NewDocumentCommand\SPEMProfileSequence{O{} m m O{finishToStart}}{%
+  \spem@withsequence{#4}{%
+    \spem@link{spem profile dependency}{#1}{#3}{#2}{%
+      \spem@openquote{} predecessor\spem@closequote{}\\\{linkKind=#4\}}}}
+
+% Classes, plug-in kinds and their display keywords.
+\newcommand\spem@declareelement[3]{%
+  \@namedef{spem@element@#1}{#2}%
+  \@namedef{spem@keyword@#1}{#3}}
+\spem@declareelement{ExtensibleElement}{spem element}{extensible element}
+\spem@declareelement{WorkDefinition}{spem element}{work definition}
+\spem@declareelement{ProcessElement}{spem element}{process element}
+\spem@declareelement{BreakdownElement}{spem element}{breakdown element}
+\spem@declareelement{WorkBreakdownElement}{spem element}{work breakdown element}
+\spem@declareelement{PlannedElement}{spem element}{planned element}
+\spem@declareelement{Activity}{spem activity}{activity}
+\spem@declareelement{Milestone}{spem milestone}{milestone}
+\spem@declareelement{RoleUse}{spem role use}{role use}
+\spem@declareelement{WorkProductUse}{spem work product use}{work product use}
+\spem@declareelement{ExternalReference}{spem use}{external reference}
+\spem@declareelement{Category}{spem library}{category}
+\spem@declareelement{ContentDescription}{spem guidance}{content description}
+\spem@declareelement{DescribableElement}{spem element}{describable element}
+\spem@declareelement{Guidance}{spem guidance}{guidance}
+\spem@declareelement{Metric}{spem guidance}{metric}
+\spem@declareelement{Section}{spem guidance}{section}
+\spem@declareelement{MethodContentElement}{spem definition}{method content element}
+\spem@declareelement{Qualification}{spem definition}{qualification}
+\spem@declareelement{RoleDefinition}{spem role definition}{role definition}
+\spem@declareelement{Step}{spem definition}{step}
+\spem@declareelement{TaskDefinition}{spem task definition}{task definition}
+\spem@declareelement{ToolDefinition}{spem definition}{tool definition}
+\spem@declareelement{WorkProductDefinition}{spem work product definition}{work product definition}
+\spem@declareelement{CompositeRole}{spem role use}{composite role}
+\spem@declareelement{MethodContentPackage}{spem library}{method content package}
+\spem@declareelement{MethodContentUse}{spem use}{method content use}
+\spem@declareelement{PlanningData}{spem element}{planning data}
+\spem@declareelement{ProcessPackage}{spem library}{process package}
+\spem@declareelement{TaskUse}{spem task use}{task use}
+\spem@declareelement{TeamProfile}{spem team profile}{team profile}
+\spem@declareelement{MethodConfiguration}{spem library}{configuration}
+\spem@declareelement{MethodLibrary}{spem library}{library}
+\spem@declareelement{MethodPlugin}{spem library}{method plugin}
+\spem@declareelement{ProcessComponent}{spem process component}{process component}
+\spem@declareelement{ProcessComponentUse}{spem process component}{process component use}
+\spem@declareelement{VariabilityElement}{spem element}{variability element}
+% Base plug-in kinds (Chapter 18).
+\spem@declareelement{Phase}{spem activity}{phase}
+\spem@declareelement{Iteration}{spem activity}{iteration}
+\spem@declareelement{Process}{spem process}{process}
+\spem@declareelement{DeliveryProcess}{spem process}{delivery process}
+\spem@declareelement{ProcessPattern}{spem process}{process pattern}
+\spem@declareelement{ProcessPlanningTemplate}{spem process}{process planning template}
+\spem@declareelement{Discipline}{spem library}{discipline}
+\spem@declareelement{RoleSet}{spem library}{role set}
+\spem@declareelement{Domain}{spem library}{domain}
+\spem@declareelement{ToolCategory}{spem library}{tool category}
+\spem@declareelement{Checklist}{spem guidance}{checklist}
+\spem@declareelement{Concept}{spem guidance}{concept}
+\spem@declareelement{Estimate}{spem guidance}{estimate}
+\spem@declareelement{EstimationConsiderations}{spem guidance}{estimation considerations}
+\spem@declareelement{EstimatingMetric}{spem guidance}{estimating metric}
+\spem@declareelement{Example}{spem guidance}{example}
+\spem@declareelement{Guideline}{spem guidance}{guideline}
+\spem@declareelement{Practice}{spem guidance}{practice}
+\spem@declareelement{Report}{spem guidance}{report}
+\spem@declareelement{ReusableAsset}{spem guidance}{reusable asset}
+\spem@declareelement{Roadmap}{spem guidance}{roadmap}
+\spem@declareelement{SupportingMaterial}{spem guidance}{supporting material}
+\spem@declareelement{Template}{spem guidance}{template}
+\spem@declareelement{TermDefinition}{spem guidance}{term definition}
+\spem@declareelement{ToolMentor}{spem guidance}{tool mentor}
+\spem@declareelement{Whitepaper}{spem guidance}{whitepaper}
+\spem@declareelement{Outcome}{spem work product definition}{outcome}
+\spem@declareelement{Deliverable}{spem work product definition}{deliverable}
+\spem@declareelement{Artifact}{spem work product definition}{artifact}
+\newcommand\spem@withelement[2]{%
+  \@ifundefined{spem@element@#1}{%
+    \PackageError{modeltex-spem}{Unknown SPEM kind '#1'}%
+      {See the manual for the registered classes and base plug-in kinds.}%
+  }{#2}}
+\NewDocumentCommand\SPEMElement{O{} m m m}{%
+  \spem@withelement{#2}{%
+    \edef\spem@elementstyle{\@nameuse{spem@element@#2}}%
+    \expandafter\spem@node\expandafter{\spem@elementstyle}%
+      {\@nameuse{spem@keyword@#2}}{#1}{#3}{#4}}}
+\NewDocumentCommand\SPEMProfileElement{O{} m m m}{%
+  \spem@withelement{#2}{%
+    \spem@node{spem profile element}%
+      {\spem@openquote{}\@nameuse{spem@keyword@#2}\spem@closequote{}}%
+      {#1}{#3}{#4}}}
+
+% Profile relationships use association, dependency or generalization tips.
+\newcommand\spem@declarerelation[3]{%
+  \@namedef{spem@relation@#1}{#2}%
+  \@namedef{spem@relationkeyword@#1}{#3}}
+\spem@declarerelation{AggregatedRole}{spem team role}{aggregated role}
+\spem@declarerelation{BaseConfiguration}{spem profile dependency}{base configuration}
+\spem@declarerelation{BasePlugin}{spem profile dependency}{base plugin}
+\spem@declarerelation{MethodContentTrace}{spem profile dependency}{content trace}
+\spem@declarerelation{NestedBreakdownElement}{spem team role}{nesting}
+\spem@declarerelation{OptionalityMandatory}{spem team role}{mandatory}
+\spem@declarerelation{OptionalityOptional}{spem team role}{optional}
+\spem@declarerelation{PackageSelection}{spem profile dependency}{package selection}
+\spem@declarerelation{ParameterIn}{spem team role}{input}
+\spem@declarerelation{ParameterInOut}{spem team role}{inoutput}
+\spem@declarerelation{ParameterOut}{spem team role}{output}
+\spem@declarerelation{Performer}{spem team role}{performs}
+\spem@declarerelation{RequiredResults}{spem team role}{required results}
+\spem@declarerelation{ResponsibilityAssignment}{spem team role}{responsible}
+\spem@declarerelation{ActivityExtension}{spem profile dependency}{activity extension}
+\spem@declarerelation{LocalContribution}{spem profile dependency}{local contribution}
+\spem@declarerelation{LocalReplacement}{spem profile dependency}{local replacement}
+\spem@declarerelation{Suppressed}{spem profile dependency}{suppressed}
+\spem@declarerelation{VariabilityContributes}{spem generalization}{contributes}
+\spem@declarerelation{VariabilityExtends}{spem generalization}{extends}
+\spem@declarerelation{VariabilityReplaces}{spem generalization}{replaces}
+\spem@declarerelation{VariabilityExtendsReplaces}{spem generalization}{extends-replaces}
+\spem@declarerelation{WorkProductRelationship}{spem team role}{related work product}
+\spem@declarerelation{Composition}{spem composition}{composition}
+\spem@declarerelation{Aggregation}{spem aggregation}{aggregation}
+\spem@declarerelation{ImpactedBy}{spem team role}{impacted by}
+\NewDocumentCommand\SPEMRelation{O{} m m m o}{%
+  \@ifundefined{spem@relation@#2}{%
+    \PackageError{modeltex-spem}{Unknown SPEM relationship '#2'}%
+      {See the manual for the registered relationship names.}%
+  }{%
+    \edef\spem@relationstyle{\@nameuse{spem@relation@#2}}%
+    \expandafter\spem@link\expandafter{\spem@relationstyle}{#1}{#3}{#4}{%
+      \spem@openquote{}\@nameuse{spem@relationkeyword@#2}\spem@closequote{}
+      \IfValueT{#5}{\\#5}}}}
 %</package>
 %    \end{modeltexmanualcode}
 \endinput
