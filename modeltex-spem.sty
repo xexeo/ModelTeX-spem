@@ -8,7 +8,7 @@
 %% Copyright (C) 2026 Geraldo Xexeo. LPPL 1.3c or later.
 %% Generated file. Edit modeltex-spem.dtx.
 \NeedsTeXFormat{LaTeX2e}[2020-10-01]
-\ProvidesPackage{modeltex-spem}[2026/12/19 v0.1.0 SPEM 2.0 diagrams with TikZ]
+\ProvidesPackage{modeltex-spem}[2026/12/20 v0.2.0 SPEM 2.0 diagrams with TikZ]
 \RequirePackage{modeltex-base}[2026/12/19]
 \usetikzlibrary{backgrounds,fit}
 \definecolor{spemInk}{HTML}{263851}
@@ -31,6 +31,7 @@
   spem process/.style={spem element,thick},
   spem milestone/.style={spem element,thick,rounded corners=2pt,fill=spemMethod},
   spem guidance/.style={spem element,fill=spemPaper},
+  spem team profile/.style={spem element,fill=spemMethod,thick},
   spem breakdown/.style={draw=spemInk,rounded corners=3pt,
     inner sep=6mm,fill=spemMethod!40},
   spem input/.style={draw=spemInk},
@@ -38,6 +39,9 @@
   spem performer/.style={draw=spemInk,densely dotted,-},
   spem trace/.style={draw=spemInk,dashed,-{Stealth[open,length=2.2mm]}},
   spem sequence/.style={draw=spemInk,dashed},
+  spem team role/.style={draw=spemInk,-},
+  spem responsibility/.style={draw=spemInk,densely dotted,-},
+  spem product dependency/.style={draw=spemInk,dashed,-{Stealth[open,length=2.2mm]}},
 }
 
 \NewDocumentEnvironment{spemdiagram}{O{}}
@@ -61,6 +65,12 @@
   {\spem@node{spem work product use}{work product use}{#1}{#2}{#3}}
 \NewDocumentCommand\SPEMActivity{O{} m m}
   {\spem@node{spem activity}{activity}{#1}{#2}{#3}}
+\NewDocumentCommand\SPEMPhase{O{} m m}
+  {\spem@node{spem activity}{phase}{#1}{#2}{#3}}
+\NewDocumentCommand\SPEMIteration{O{} m m}
+  {\spem@node{spem activity}{iteration}{#1}{#2}{#3}}
+\NewDocumentCommand\SPEMTeamProfile{O{} m m}
+  {\spem@node{spem team profile}{team profile}{#1}{#2}{#3}}
 \NewDocumentCommand\SPEMProcess{O{} m m}
   {\spem@node{spem process}{process}{#1}{#2}{#3}}
 \NewDocumentCommand\SPEMMilestone{O{} m m}
@@ -84,6 +94,12 @@
   {\spem@link{spem output}{#1}{#2}{#3}{output}}
 \NewDocumentCommand\SPEMPerforms{O{} m m}
   {\spem@link{spem performer}{#1}{#2}{#3}{performs}}
+\NewDocumentCommand\SPEMTeamRole{O{} m m}
+  {\spem@link{spem team role}{#1}{#2}{#3}{}}
+\NewDocumentCommand\SPEMResponsibleFor{O{} m m}
+  {\spem@link{spem responsibility}{#1}{#2}{#3}{responsible for}}
+\NewDocumentCommand\SPEMWorkProductDependsOn{O{} m m}
+  {\spem@link{spem product dependency}{#1}{#2}{#3}{depends on}}
 \NewDocumentCommand\SPEMTrace{O{} m m}
   {\spem@link{spem trace}{#1}{#2}{#3}{trace}}
 \def\spem@sequence@finishToStart{FS}

@@ -18,7 +18,7 @@
 % \fi
 % \title{\textsf{modeltex-spem}\\\large Software and systems process engineering diagrams}
 % \author{Geraldo Xexéo}
-% \date{Version 0.1.0}
+% \date{Version 0.2.0}
 % \maketitle
 % \tableofcontents
 %
@@ -28,6 +28,24 @@
 % Chapter 9 defines process structure and Chapter 13 connects processes to
 % method content. Text labels identify the elements independently of their
 % colors. The package supplies a drawing interface for these concepts.
+%
+% \section{How the method is organized}
+% Define the work once as method content. Give the task its purpose,
+% the roles their responsibilities, and the products their intended form.
+% When you assemble a process, create uses of those definitions in specific
+% activities. The same review task can be used in two iterations with
+% different reviewers or inputs.
+%
+% A phase can group work over a portion of a delivery process. An iteration
+% groups a cycle of work with a concrete result. Both are activity kinds
+% in the SPEM base plug-in. A team profile makes the grouping of role uses
+% visible within a process context.
+%
+% Chapter~15 gives five diagram views of a process. A workflow emphasizes
+% work order, and an activity-detail view emphasizes the participants and
+% products of one activity. A product-dependency view selects relationships
+% between work products. A team view emphasizes role grouping, and a
+% component view emphasizes the work products exchanged at boundaries.
 %
 % \section{Elements}
 % Place the commands inside \texttt{spemdiagram}. Each element takes optional
@@ -41,7 +59,8 @@
 % \item[Occurrences in a process] \cs{SPEMTaskUse}, \cs{SPEMRoleUse}
 % and \cs{SPEMWorkProductUse}.
 % \item[Organization] \cs{SPEMProcess}, \cs{SPEMActivity}, \cs{SPEMMilestone}
-% and \cs{SPEMGuidance}.
+% and \cs{SPEMGuidance}. \cs{SPEMPhase} and \cs{SPEMIteration} label
+% activity kinds. \cs{SPEMTeamProfile} draws a team that groups role uses.
 % \end{description}
 %
 % The corresponding TikZ styles use lower-case names prefixed by
@@ -77,11 +96,34 @@
 % \noindent\spemfit{\input{examples/review-body.tex}}
 % \VerbatimInput[fontsize=\footnotesize,breaklines,breakanywhere]{examples/review-body.tex}
 %
+% \section{Team and responsibility view}
+% Use \cs{SPEMTeamRole} from the team profile to each role use. Use
+% \cs{SPEMResponsibleFor} between a role use and a work product use.
+% Responsibility and participation are separate relationships. A person
+% acting in a role can perform a task while another role is responsible
+% for its output.
+% \par\medskip
+% \noindent\spemfit{\input{examples/team-body.tex}}
+% \VerbatimInput[fontsize=\footnotesize,breaklines,breakanywhere]{examples/team-body.tex}
+%
+% \section{Work product dependency}
+% \cs{SPEMWorkProductDependsOn} takes the dependent product first and
+% the product it depends on second. The arrow points to the supplier.
+% \par\medskip
+% \noindent\spemfit{\input{examples/dependency-body.tex}}
+%
+% \section{References}
+% The \href{https://www.omg.org/spec/SPEM/2.0/PDF}{OMG SPEM 2.0 specification}
+% defines role and responsibility assignments in Chapter~9, adds team
+% profiles in Chapter~13 and illustrates the diagram views in Chapter~15.
+% Chapters~11--12 introduce method content, and Chapter~18 defines the
+% activity kinds used by the base plug-in.
+%
 % \section{Implementation}
 %    \begin{modeltexmanualcode}
 %<*package>
 \NeedsTeXFormat{LaTeX2e}[2020-10-01]
-\ProvidesPackage{modeltex-spem}[2026/12/19 v0.1.0 SPEM 2.0 diagrams with TikZ]
+\ProvidesPackage{modeltex-spem}[2026/12/20 v0.2.0 SPEM 2.0 diagrams with TikZ]
 \RequirePackage{modeltex-base}[2026/12/19]
 \usetikzlibrary{backgrounds,fit}
 \definecolor{spemInk}{HTML}{263851}
@@ -104,6 +146,7 @@
   spem process/.style={spem element,thick},
   spem milestone/.style={spem element,thick,rounded corners=2pt,fill=spemMethod},
   spem guidance/.style={spem element,fill=spemPaper},
+  spem team profile/.style={spem element,fill=spemMethod,thick},
   spem breakdown/.style={draw=spemInk,rounded corners=3pt,
     inner sep=6mm,fill=spemMethod!40},
   spem input/.style={draw=spemInk},
@@ -111,6 +154,9 @@
   spem performer/.style={draw=spemInk,densely dotted,-},
   spem trace/.style={draw=spemInk,dashed,-{Stealth[open,length=2.2mm]}},
   spem sequence/.style={draw=spemInk,dashed},
+  spem team role/.style={draw=spemInk,-},
+  spem responsibility/.style={draw=spemInk,densely dotted,-},
+  spem product dependency/.style={draw=spemInk,dashed,-{Stealth[open,length=2.2mm]}},
 }
 
 \NewDocumentEnvironment{spemdiagram}{O{}}
@@ -134,6 +180,12 @@
   {\spem@node{spem work product use}{work product use}{#1}{#2}{#3}}
 \NewDocumentCommand\SPEMActivity{O{} m m}
   {\spem@node{spem activity}{activity}{#1}{#2}{#3}}
+\NewDocumentCommand\SPEMPhase{O{} m m}
+  {\spem@node{spem activity}{phase}{#1}{#2}{#3}}
+\NewDocumentCommand\SPEMIteration{O{} m m}
+  {\spem@node{spem activity}{iteration}{#1}{#2}{#3}}
+\NewDocumentCommand\SPEMTeamProfile{O{} m m}
+  {\spem@node{spem team profile}{team profile}{#1}{#2}{#3}}
 \NewDocumentCommand\SPEMProcess{O{} m m}
   {\spem@node{spem process}{process}{#1}{#2}{#3}}
 \NewDocumentCommand\SPEMMilestone{O{} m m}
@@ -157,6 +209,12 @@
   {\spem@link{spem output}{#1}{#2}{#3}{output}}
 \NewDocumentCommand\SPEMPerforms{O{} m m}
   {\spem@link{spem performer}{#1}{#2}{#3}{performs}}
+\NewDocumentCommand\SPEMTeamRole{O{} m m}
+  {\spem@link{spem team role}{#1}{#2}{#3}{}}
+\NewDocumentCommand\SPEMResponsibleFor{O{} m m}
+  {\spem@link{spem responsibility}{#1}{#2}{#3}{responsible for}}
+\NewDocumentCommand\SPEMWorkProductDependsOn{O{} m m}
+  {\spem@link{spem product dependency}{#1}{#2}{#3}{depends on}}
 \NewDocumentCommand\SPEMTrace{O{} m m}
   {\spem@link{spem trace}{#1}{#2}{#3}{trace}}
 \def\spem@sequence@finishToStart{FS}

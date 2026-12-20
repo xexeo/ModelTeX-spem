@@ -15,4 +15,19 @@
     \SPEMWorkProductDefinition[below=10mm of review]{record}{Review record}
     \SPEMTrace{review.e}{task.w}
   \end{spemdiagram}}
+\newpage
+\section*{Team profile and responsibilities}
+\noindent\spemfit{\input{examples/team-body.tex}}
+
+\section*{Product dependency}
+\noindent\spemfit{\input{examples/dependency-body.tex}}
+
+\section*{Phase and iteration}
+\noindent\spemfit{%
+  \begin{spemdiagram}
+    \SPEMIteration{iteration}{Release candidate}
+    \SPEMPhase[right=13mm of iteration]{phase}{Release preparation}
+    \SPEMActivity[below=11mm of iteration]{review}{Code review}
+    \SPEMBreakdown{delivery}{Delivery process}{(iteration)(phase)(review)}
+  \end{spemdiagram}}
 \end{document}

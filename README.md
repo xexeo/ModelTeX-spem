@@ -1,17 +1,19 @@
 # ModelTeX-spem
 
-O ModelTeX-spem desenha processos de engenharia de software e sistemas em LaTeX/TikZ. A versão inicial 0.1.0 usa conceitos do [SPEM 2.0 da OMG](https://www.omg.org/spec/SPEM/2.0/PDF).
+O ModelTeX-spem desenha processos de engenharia de software e sistemas em LaTeX/TikZ. A versão 0.2.0 usa conceitos do [SPEM 2.0 da OMG](https://www.omg.org/spec/SPEM/2.0/PDF).
 
 [Manual em PDF](docs/manual.pdf) · [Exemplo em PDF](docs/demo.pdf) · [Código do exemplo](examples/demo.tex)
 
 ## Cobertura
 
-| Parte do SPEM 2.0 | Cobertura da versão 0.1.0 |
+| Parte do SPEM 2.0 | Cobertura da versão 0.2.0 |
 | --- | --- |
 | Conteúdo de método, capítulo 12 | Definições reutilizáveis de tarefa, papel e produto de trabalho |
 | Estrutura de processo, capítulo 9 | Processos, atividades, marcos, enquadramento de decomposição e quatro tipos de sequência de trabalho |
 | Processos com métodos, capítulo 13 | Usos de tarefa, papel e produto de trabalho, entradas, saídas, participantes e traços entre usos e definições |
 | Elementos comuns, capítulo 8 | Orientações representadas como nós |
+| Vistas de processo, capítulo 15 | Exemplos de equipe, responsabilidades e dependência entre produtos de trabalho |
+| Plug-in base, capítulo 18 | Fase e iteração como tipos de atividade |
 
 Os diagramas são representações para documentação. A execução do processo, a validação do metamodelo, a importação de XMI e a cobertura completa do perfil UML ficam fora desta versão.
 
