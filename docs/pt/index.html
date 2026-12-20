@@ -24,7 +24,7 @@
         <img class="hero-logo" src="../logo.svg" alt="ModelTeX-spem">
         <h1>Processos de software e sistemas</h1>
         <p class="lead">Diagramas de processos com papéis, tarefas, produtos de trabalho e decomposição de atividades.</p>
-        <p>ModelTeX-spem · 0.3.0 · LaTeX/TikZ</p>
+        <p>ModelTeX-spem · 0.4.0 · LaTeX/TikZ</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="../manual.pdf">Manual em PDF</a>
           <a class="btn btn-secondary" href="https://github.com/xexeo/ModelTeX-spem/blob/main/modeltex-spem.sty">Arquivo .sty</a>
@@ -42,6 +42,16 @@
         <p><a href="https://github.com/xexeo/ModelTeX-spem/blob/main/GUIA-PT.md">Guia em português</a> · <a href="https://github.com/xexeo/ModelTeX-spem/blob/main/COBERTURA.md">Cobertura</a></p>
         <p><a href="../demo.pdf">PDF</a> · <a href="https://github.com/xexeo/ModelTeX-spem/blob/main/examples/demo.tex">Código LaTeX</a></p>
         <p><a href="https://www.omg.org/spec/SPEM/2.0">Especificação da OMG</a></p>
+        <h3>Detalhe de atividade em preto e branco</h3>
+        <p>A saída pode ser declarada antes das extremidades em uma vista do ModelTeX-basic.</p>
+        <pre><code>\begin{spemview}[monochrome]
+  \SPEMOutput{review.east}{record.west}
+  \SPEMTaskUse{review}{Review the changes}
+  \SPEMRoleUse[above=8mm of review]{reviewer}{Reviewer}
+  \SPEMWorkProductUse[right=16mm of review]{record}{Review record}
+  \SPEMPerforms{reviewer.south}{review.north}
+\end{spemview}</code></pre>
+        <figure><img src="../ex-monochrome.png" alt="Diagrama em preto e branco com uma tarefa de revisão, um papel e um produto de saída" style="height:auto;max-width:100%;"></figure>
       </div>
     </section>
   </main>

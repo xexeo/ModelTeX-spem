@@ -1,7 +1,7 @@
-\begin{spemdiagram}
+\begin{spemview}
   \SPEMProcessComponent{prepare}{Prepare a release}
   \SPEMProcessComponentUse[right=29mm of prepare]{review}{Review the release}
   \SPEMWorkProductPort[at={(prepare.east)}]{provided}{}
   \SPEMWorkProductPort[at={(review.west)}]{required}{}
   \SPEMConnectPorts{provided.e}{required.w}[review packet]
-\end{spemdiagram}
+\end{spemview}

@@ -1,6 +1,6 @@
 # Cobertura do SPEM 2.0 no ModelTeX-spem
 
-A versão 0.3.0 implementa notações para documentar processos de engenharia. As cláusulas abaixo referem-se à edição formal do SPEM 2.0. [Especificação OMG formal/08-04-01](https://www.omg.org/spec/SPEM/2.0/PDF)
+A versão 0.4.0 implementa notações para documentar processos de engenharia. As cláusulas abaixo referem-se à edição formal do SPEM 2.0. [Especificação OMG formal/08-04-01](https://www.omg.org/spec/SPEM/2.0/PDF)
 
 | Cláusula | Representação e como conferir |
 | --- | --- |

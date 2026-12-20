@@ -1,0 +1,42 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{modeltex-spem}
+\begin{document}
+\ifcsname spemview\endcsname\else
+  \PackageError{modeltex-spem-tests}{Missing deferred SPEM view}{}\fi
+\newcommand\AssertSPEMNode[1]{%
+  \ifcsname pgf@sh@ns@#1\endcsname\else
+    \PackageError{modeltex-spem-tests}{Missing node #1}{}\fi}
+\extractcolorspec{spemWork}\OriginalSPEMColor
+\begin{spemview}[monochrome]
+  \SPEMOutput{task.result}{artifact.west}
+  \SPEMTaskUse{task}{Inspect, review and report}
+  \SPEMElement[right=18mm of task]{Artifact}{artifact}{Review record}
+  \ModelTeXViewPort{task}{result}{east}
+  \SPEMBreakdown{work}{Review}{(task)(artifact)}
+  \ModelTeXViewAnnotation{\AssertSPEMNode{work}}
+\end{spemview}\par
+\extractcolorspec{spemWork}\ActualSPEMColor
+\ifx\OriginalSPEMColor\ActualSPEMColor\else
+  \PackageError{modeltex-spem-tests}{Monochrome state leaked}{}\fi
+\ExplSyntaxOn
+\msg_redirect_name:nnn {modeltex}{unknown-endpoint}{warning}
+\ExplSyntaxOff
+\newcount\SPEMInvalidRender
+\begin{spemview}
+  \SPEMTaskUse[execute at begin node={\global\advance\SPEMInvalidRender by 1}]{task}{Task}
+  \SPEMOutput{task}{missing}
+\end{spemview}\par
+\ifnum\SPEMInvalidRender=0\else
+  \PackageError{modeltex-spem-tests}{Invalid view drew a shape}{}\fi
+\begin{spemview}
+  \BasicNode{task}{A basic shape}
+  \SPEMWorkProductUse[right=15mm of task]{out}{Output}
+  \SPEMOutput{task.east}{out.west}
+\end{spemview}\par
+\begin{tikzpicture}
+  \SPEMActivity{task}{Immediate}
+  \AssertSPEMNode{task}
+\end{tikzpicture}
+\end{document}

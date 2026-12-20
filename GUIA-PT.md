@@ -11,7 +11,7 @@ O SPEM organiza métodos de engenharia para que uma equipe consiga reaproveitar 
 
 ## Instalação
 
-Coloque `modeltex-spem.sty` e `modeltex-base.sty` no projeto e carregue `\usepackage{modeltex-spem}` no preâmbulo. Rode o exemplo a partir da raiz. A versão usada do núcleo é 0.4.1.
+Coloque `modeltex-spem.sty` e os arquivos `modeltex-base.sty` e `modeltex-basic.sty` no projeto e carregue `\usepackage{modeltex-spem}` no preâmbulo. Rode o exemplo a partir da raiz. A versão usada do núcleo é 0.6.4.
 
 ```sh
 pdflatex -jobname=demo-pdftex examples/demo.tex

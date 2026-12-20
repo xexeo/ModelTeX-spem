@@ -24,7 +24,7 @@
         <img class="hero-logo" src="logo.svg" alt="ModelTeX-spem">
         <h1>Software and systems processes</h1>
         <p class="lead">Process diagrams with roles, tasks, work products and activity breakdowns.</p>
-        <p>ModelTeX-spem · 0.3.0 · LaTeX/TikZ</p>
+        <p>ModelTeX-spem · 0.4.0 · LaTeX/TikZ</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="manual.pdf">PDF manual</a>
           <a class="btn btn-secondary" href="https://github.com/xexeo/ModelTeX-spem/blob/main/modeltex-spem.sty">Package .sty</a>
@@ -42,6 +42,16 @@
         <p><a href="https://github.com/xexeo/ModelTeX-spem/blob/main/GUIA-PT.md">Portuguese guide</a> · <a href="https://github.com/xexeo/ModelTeX-spem/blob/main/COBERTURA.md">Coverage</a></p>
         <p><a href="demo.pdf">PDF</a> · <a href="https://github.com/xexeo/ModelTeX-spem/blob/main/examples/demo.tex">LaTeX source</a></p>
         <p><a href="https://www.omg.org/spec/SPEM/2.0">OMG specification</a></p>
+        <h3>A monochrome activity detail</h3>
+        <p>The output can be declared before its endpoints in a ModelTeX-basic view.</p>
+        <pre><code>\begin{spemview}[monochrome]
+  \SPEMOutput{review.east}{record.west}
+  \SPEMTaskUse{review}{Review the changes}
+  \SPEMRoleUse[above=8mm of review]{reviewer}{Reviewer}
+  \SPEMWorkProductUse[right=16mm of review]{record}{Review record}
+  \SPEMPerforms{reviewer.south}{review.north}
+\end{spemview}</code></pre>
+        <figure><img src="ex-monochrome.png" alt="Black and white process diagram showing a review task, a role, and its output" style="height:auto;max-width:100%;"></figure>
       </div>
     </section>
   </main>

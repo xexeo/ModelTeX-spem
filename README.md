@@ -1,12 +1,12 @@
 # ModelTeX-spem
 
-O ModelTeX-spem desenha processos de engenharia de software e sistemas em LaTeX/TikZ. A versão 0.3.0 inclui exemplos das cinco vistas de processo do capítulo 15 e comandos para a apresentação com palavras-chave do perfil UML. [SPEM 2.0 da OMG](https://www.omg.org/spec/SPEM/2.0/PDF)
+O ModelTeX-spem desenha processos de engenharia de software e sistemas em LaTeX/TikZ. A versão 0.4.0 inclui exemplos das cinco vistas de processo do capítulo 15 e comandos para a apresentação com palavras-chave do perfil UML. [SPEM 2.0 da OMG](https://www.omg.org/spec/SPEM/2.0/PDF)
 
 [Guia em português](GUIA-PT.md) · [Manual completo em PDF](docs/manual.pdf) · [Exemplos em PDF](docs/demo.pdf) · [Matriz de cobertura](COBERTURA.md)
 
 ## Cobertura
 
-| Parte do SPEM 2.0 | Recursos disponíveis na versão 0.3.0 |
+| Parte do SPEM 2.0 | Recursos disponíveis na versão 0.4.0 |
 | --- | --- |
 | Conteúdo gerenciado e de método, capítulos 11–12 | Definições reutilizáveis de tarefa, papel e produto, categorias, orientações, etapas, qualificações e ferramentas |
 | Estrutura de processo, capítulo 9 | Processos, atividades, marcos, enquadramento de decomposição e quatro tipos de sequência de trabalho |
@@ -19,9 +19,13 @@ O ModelTeX-spem desenha processos de engenharia de software e sistemas em LaTeX/
 
 O pacote desenha diagramas para documentação. A matriz de cobertura distingue os desenhos suportados dos requisitos de validação, intercâmbio e execução de um ambiente de modelagem SPEM.
 
+As vistas `spemview` usam o ModelTeX-basic para validar identificadores,
+grupos e extremidades antes do desenho. Use `[monochrome]` para impressão.
+A API de desenho imediato continua disponível em `spemdiagram`.
+
 ## Instalação e exemplo
 
-Coloque [modeltex-spem.sty](modeltex-spem.sty) e [modeltex-base.sty](https://github.com/xexeo/ModelTeX-base/blob/main/modeltex-base.sty) no projeto ou em sua árvore TeX. A versão de ModelTeX-base usada na verificação foi a **0.4.1**. Os diagramas foram compilados com pdfLaTeX e LuaLaTeX.
+Coloque [modeltex-spem.sty](modeltex-spem.sty) e [modeltex-base.sty](https://github.com/xexeo/ModelTeX-base/blob/main/modeltex-base.sty) e `modeltex-basic.sty` no projeto ou em sua árvore TeX. A versão de ModelTeX-base usada na verificação foi a **0.6.4**. Os diagramas foram compilados com pdfLaTeX e LuaLaTeX.
 
 Carregue o pacote no preâmbulo com \usepackage{modeltex-spem}. Este trecho mostra um papel que realiza uma tarefa e um produto que sai dela.
 

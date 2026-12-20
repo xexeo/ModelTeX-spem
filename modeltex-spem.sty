@@ -8,8 +8,8 @@
 %% Copyright (C) 2026 Geraldo Xexeo. LPPL 1.3c or later.
 %% Generated file. Edit modeltex-spem.dtx.
 \NeedsTeXFormat{LaTeX2e}[2020-10-01]
-\ProvidesPackage{modeltex-spem}[2026/12/20 v0.3.0 SPEM 2.0 diagrams with TikZ]
-\RequirePackage{modeltex-base}[2026/12/19]
+\ProvidesPackage{modeltex-spem}[2026/12/20 v0.4.0 SPEM 2.0 diagrams with TikZ]
+\RequirePackage{modeltex-basic}[2026/12/20]
 \usetikzlibrary{backgrounds,fit,shapes.geometric}
 \definecolor{spemInk}{HTML}{263851}
 \definecolor{spemMethod}{HTML}{EDF1FA}
@@ -65,10 +65,18 @@
 \NewDocumentEnvironment{spemdiagram}{O{}}
   {\begin{tikzpicture}[node distance=10mm,#1]}
   {\end{tikzpicture}}
+\NewDocumentEnvironment{spemview}{O{}}
+  {\tikzset{monochrome/.code={\ModelTeXMonochrome
+     \colorlet{spemInk}{black}\colorlet{spemMethod}{white}%
+     \colorlet{spemWork}{white}\colorlet{spemPaper}{white}}}%
+   \begin{basicdiagram}[node distance=10mm,#1]}
+  {\end{basicdiagram}}
 \NewDocumentCommand\spemfit{O{\linewidth} m}{\diagramfit[#1]{#2}}
 
+\long\def\spem@shape#1#2{%
+  \ModelTeXIfCollectingTF{\ModelTeXStageNode{#1}{#2}}{#2}}
 \newcommand\spem@node[5]{%
-  \modeltexNode[#1,#3]{#4}{\textit{\scriptsize #2}\\#5}}
+  \spem@shape{#4}{\modeltexNode[#1,#3]{#4}{\textit{\scriptsize #2}\\#5}}}
 \NewDocumentCommand\SPEMTaskDefinition{O{} m m}
   {\spem@node{spem task definition}{task definition}{#1}{#2}{#3}}
 \NewDocumentCommand\SPEMRoleDefinition{O{} m m}
@@ -100,22 +108,45 @@
 \NewDocumentCommand\SPEMProcessComponentUse{O{} m m}
   {\spem@node{spem process component}{process component use}{#1}{#2}{#3}}
 \NewDocumentCommand\SPEMWorkProductPort{O{} m m}{%
-  \node[spem work product port,
-    label={above:{\scriptsize #3}},#1] (#2) {};}
+  \spem@shape{#2}{\node[spem work product port,
+    label={above:{\scriptsize #3}},#1] (#2) {};}}
 \NewDocumentCommand\SPEMWorkflowStart{O{} m}
-  {\node[spem workflow start,#1] (#2) {};}
+  {\spem@shape{#2}{\node[spem workflow start,#1] (#2) {};}}
 \NewDocumentCommand\SPEMWorkflowFinal{O{} m}
-  {\node[spem workflow final,#1] (#2) {};}
+  {\spem@shape{#2}{\node[spem workflow final,#1] (#2) {};}}
 \NewDocumentCommand\SPEMWorkflowDecision{O{} m}
-  {\node[spem workflow decision,#1] (#2) {};}
+  {\spem@shape{#2}{\node[spem workflow decision,#1] (#2) {};}}
 \NewDocumentCommand\SPEMWorkflowBar{O{} m}
-  {\node[spem workflow bar,#1] (#2) {};}
+  {\spem@shape{#2}{\node[spem workflow bar,#1] (#2) {};}}
 
 \NewDocumentCommand\SPEMBreakdown{O{} m m m}{%
+  \ModelTeXIfCollectingTF
+    {\spem@stagebreakdown{#2}{#4}{\spem@drawbreakdown{#1}{#2}{#3}{#4}}}%
+    {\spem@drawbreakdown{#1}{#2}{#3}{#4}}}
+\ExplSyntaxOn
+\cs_new_protected:Npn \spem@stagebreakdown #1#2#3
+  {
+    \tl_set:Nn \l_tmpa_tl {#2}
+    \regex_replace_all:nnN { \) \s* \( } { , } \l_tmpa_tl
+    \regex_replace_once:nnN { \A \s* \( } {} \l_tmpa_tl
+    \regex_replace_once:nnN { \) \s* \Z } {} \l_tmpa_tl
+    \exp_args:NnV \ModelTeXStageGroup {#1} \l_tmpa_tl {#3}
+  }
+\ExplSyntaxOff
+\long\def\spem@drawbreakdown#1#2#3#4{%
   \begin{scope}[on background layer]
     \node[spem breakdown,fit={#4},label={above:{#3}},#1] (#2) {};
   \end{scope}}
 \newcommand\spem@link[5]{%
+  \ModelTeXIfCollectingTF
+    {\ModelTeXStageConnection{#3,#4}{%
+       \begingroup
+       \ModelTeXResolveEndpoint\spem@source{#3}%
+       \ModelTeXResolveEndpoint\spem@target{#4}%
+       \spem@drawlink{#1}{#2}{\spem@source}{\spem@target}{#5}%
+       \endgroup}}
+    {\spem@drawlink{#1}{#2}{#3}{#4}{#5}}}
+\newcommand\spem@drawlink[5]{%
   \begingroup
   \tikzset{modeltex link/.append style={#1},
     modeltex label/.append style={fill=white}}

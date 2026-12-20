@@ -1,4 +1,4 @@
-\begin{spemdiagram}
+\begin{spemview}
   \SPEMWorkflowStart{start}
   \SPEMTaskUse[right=10mm of start]{review}{Review patch}
   \SPEMWorkflowDecision[right=15mm of review]{decision}
@@ -12,4 +12,4 @@
   \SPEMControlFlow[label pos=s]{decision.s}{revise.w}[changes needed]
   \SPEMControlFlow{accept.e}{approved.w}
   \SPEMControlFlow{revise.e}{changes.w}
-\end{spemdiagram}
+\end{spemview}

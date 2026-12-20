@@ -1,8 +1,8 @@
-\begin{spemdiagram}
+\begin{spemview}
   \SPEMProfileElement{Activity}{prepare}{Prepare packet}
   \SPEMProfileElement[right=37mm of prepare]{Activity}{review}{Review packet}
   \SPEMProfileSequence{prepare.e}{review.w}[finishToStart]
   \SPEMProfileElement[below=17mm of prepare]{MethodPlugin}{base}{Review method}
   \SPEMProfileElement[below=17mm of review]{MethodPlugin}{release}{Release method}
   \SPEMRelation{BasePlugin}{release.w}{base.e}
-\end{spemdiagram}
+\end{spemview}

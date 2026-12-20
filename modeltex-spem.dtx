@@ -18,10 +18,11 @@
 % \fi
 % \title{\textsf{modeltex-spem}\\\large Software and systems process engineering diagrams}
 % \author{Geraldo Xexéo}
-% \date{Version 0.3.0}
+% \date{Version 0.4.0}
 % \maketitle
 % \tableofcontents
 %
+% \part{Introduction}
 % \section{Scope}
 % This package draws selected \href{https://www.omg.org/spec/SPEM/2.0/PDF}
 % {SPEM 2.0} concepts in TikZ. Chapter 12 defines reusable method content.
@@ -47,48 +48,7 @@
 % between work products. A team view emphasizes role grouping, and a
 % component view emphasizes the work products exchanged at boundaries.
 %
-% \section{Elements}
-% Place the commands inside \texttt{spemdiagram}. Each element takes optional
-% TikZ keys followed by a node identifier and display text. Use ordinary TikZ
-% positioning keys or an explicit coordinate. A reusable definition can have
-% several uses across activities. A trace can show which definition a use refers to.
-%
-% \begin{description}
-% \item[Method definitions] \cs{SPEMTaskDefinition}, \cs{SPEMRoleDefinition}
-% and \cs{SPEMWorkProductDefinition}.
-% \item[Occurrences in a process] \cs{SPEMTaskUse}, \cs{SPEMRoleUse}
-% and \cs{SPEMWorkProductUse}.
-% \item[Organization] \cs{SPEMProcess}, \cs{SPEMActivity}, \cs{SPEMMilestone}
-% and \cs{SPEMGuidance}. \cs{SPEMPhase} and \cs{SPEMIteration} label
-% activity kinds. \cs{SPEMTeamProfile} draws a team that groups role uses.
-% \end{description}
-%
-% The corresponding TikZ styles use lower-case names prefixed by
-% \texttt{spem}, such as \texttt{spem role use}. Use \cs{SPEMBreakdown}
-% to enclose existing nodes in a group drawn on the background layer.
-% Its arguments are optional TikZ keys, a new node identifier, a label
-% and a TikZ fit list such as \Verb!(review)(patch)!.
-%
-% \section{Relationships}
-% The first endpoint of \cs{SPEMInput} is the work product and the second
-% is the work that consumes it. For \cs{SPEMOutput}, give the work first
-% and the resulting work product second. \cs{SPEMPerforms} takes the role
-% followed by the work. \cs{SPEMTrace} takes a use followed by its definition.
-%
-% An arrow from \cs{SPEMSequence} follows reading order in the process view,
-% from predecessor to successor. This convention is for the process view
-% and differs from the UML dependency arrow used by the SPEM profile.
-% The optional argument after the two endpoints selects
-% \texttt{finishToStart} (the default), \texttt{finishToFinish},
-% \texttt{startToStart} or \texttt{startToFinish}. The arrows display
-% FS, FF, SS and SF respectively. Chapter 9 of the specification defines
-% the meaning of each kind.
-%
-% Links accept the anchor aliases and the routing and label keys of
-% \textsf{modeltex-base}. For example, \Verb!route=hv,label at=.65! places
-% the label along a horizontal-then-vertical route. Pass extra TikZ path
-% options through the \texttt{style} key.
-%
+% \part{Diagram models and examples}
 % \section{Example}
 % A reviewer performs a task that consumes a patch and produces a review record.
 % Completion of the review is a predecessor of the decision milestone.
@@ -162,6 +122,71 @@
 % \noindent\spemfit{\input{examples/profile-body.tex}}
 % \VerbatimInput[fontsize=\footnotesize,breaklines,breakanywhere]{examples/profile-body.tex}
 %
+% \section{Academic monochrome example}
+% In a deferred view the link can precede its endpoints. An unqualified
+% role participates in a release review and a visible output is produced.
+% The figure is drawn with black lines and lettering on white.
+% \VerbatimInput[fontsize=\footnotesize]{examples/monochrome-body.tex}
+% \noindent\spemfit{\input{examples/monochrome-body.tex}}
+%
+% \part{Reference and verification}
+% \section{Elements}
+% Place the commands inside \texttt{spemdiagram}. Each element takes optional
+% TikZ keys followed by a node identifier and display text. Use ordinary TikZ
+% positioning keys or an explicit coordinate. A reusable definition can have
+% several uses across activities. A trace can show which definition a use refers to.
+%
+% \begin{description}
+% \item[Method definitions] \cs{SPEMTaskDefinition}, \cs{SPEMRoleDefinition}
+% and \cs{SPEMWorkProductDefinition}.
+% \item[Occurrences in a process] \cs{SPEMTaskUse}, \cs{SPEMRoleUse}
+% and \cs{SPEMWorkProductUse}.
+% \item[Organization] \cs{SPEMProcess}, \cs{SPEMActivity}, \cs{SPEMMilestone}
+% and \cs{SPEMGuidance}. \cs{SPEMPhase} and \cs{SPEMIteration} label
+% activity kinds. \cs{SPEMTeamProfile} draws a team that groups role uses.
+% \end{description}
+%
+% The corresponding TikZ styles use lower-case names prefixed by
+% \texttt{spem}, such as \texttt{spem role use}. Use \cs{SPEMBreakdown}
+% to enclose existing nodes in a group drawn on the background layer.
+% Its arguments are optional TikZ keys, a new node identifier, a label
+% and a TikZ fit list such as \Verb!(review)(patch)!.
+%
+% \section{Relationships}
+% The first endpoint of \cs{SPEMInput} is the work product and the second
+% is the work that consumes it. For \cs{SPEMOutput}, give the work first
+% and the resulting work product second. \cs{SPEMPerforms} takes the role
+% followed by the work. \cs{SPEMTrace} takes a use followed by its definition.
+%
+% An arrow from \cs{SPEMSequence} follows reading order in the process view,
+% from predecessor to successor. This convention is for the process view
+% and differs from the UML dependency arrow used by the SPEM profile.
+% The optional argument after the two endpoints selects
+% \texttt{finishToStart} (the default), \texttt{finishToFinish},
+% \texttt{startToStart} or \texttt{startToFinish}. The arrows display
+% FS, FF, SS and SF respectively. Chapter 9 of the specification defines
+% the meaning of each kind.
+%
+% Links accept the anchor aliases and the routing and label keys of
+% \textsf{modeltex-base}. For example, \Verb!route=hv,label at=.65! places
+% the label along a horizontal-then-vertical route. Pass extra TikZ path
+% options through the \texttt{style} key.
+%
+% \section{Deferred views and immediate TikZ}
+% Use \texttt{spemview} to collect names, shapes, groups and connectors
+% before drawing. This environment loads ModelTeX-basic 0.2.0 and the
+% ModelTeX-base 0.6.4 core. It accepts TikZ options and \texttt{monochrome}.
+% The monochrome palette is local to the figure. An edge can refer to an
+% element declared later. Relative node positions follow declaration order.
+% Forward relation references are validated with a diagnostic before the
+% figure is drawn. You can use \cs{ModelTeXViewPort} to register a semantic
+% alias for a shape anchor. For raw TikZ and immediate annotations, keep
+% \texttt{spemdiagram}, which renders commands in source order.
+% Diagram Common owns absolute and relative coordinates. Diagram
+% Interchange validates identifiers, groups and endpoints and determines
+% their rendering order. Diagram Graphics paints the SPEM shapes and
+% connections; the package continues to supply their notation and labels.
+%
 % \section{Validation}
 % Build the implementation with DocStrip. Compile \texttt{examples/demo.tex}
 % with pdfLaTeX and LuaLaTeX. Check that the five diagram views can be read
@@ -170,6 +195,14 @@
 % Chapter~2 defines conformance points for modeling tools. ModelTeX draws
 % diagrams, and the verification here covers LaTeX rendering and the
 % documented graphical conventions.
+%
+% \subsection{Compilation tests}
+% Run \verb|latex modeltex-spem.ins| to extract the tests and drawings.
+% Compile \texttt{modeltex-spem-tests.tex} and \texttt{examples/demo.tex}
+% with pdfLaTeX and LuaLaTeX. The test checks a forward link, a semantic
+% port, a fitted group, a rejected reference, palette scope and a plain
+% TikZ picture after the deferred views. The manual and examples use the
+% same extracted drawing sources.
 %
 % \addcontentsline{toc}{section}{References}
 % \begin{thebibliography}{9}
@@ -187,12 +220,13 @@
 % {Specification and UML profile context}.
 % \end{thebibliography}
 %
+% \part{Annotated implementation}
 % \section{Implementation}
 %    \begin{modeltexmanualcode}
 %<*package>
 \NeedsTeXFormat{LaTeX2e}[2020-10-01]
-\ProvidesPackage{modeltex-spem}[2026/12/20 v0.3.0 SPEM 2.0 diagrams with TikZ]
-\RequirePackage{modeltex-base}[2026/12/19]
+\ProvidesPackage{modeltex-spem}[2026/12/20 v0.4.0 SPEM 2.0 diagrams with TikZ]
+\RequirePackage{modeltex-basic}[2026/12/20]
 \usetikzlibrary{backgrounds,fit,shapes.geometric}
 \definecolor{spemInk}{HTML}{263851}
 \definecolor{spemMethod}{HTML}{EDF1FA}
@@ -245,13 +279,33 @@
   spem aggregation/.style={draw=spemInk,{Diamond[open,length=2.4mm]}-},
 }
 
+%    \end{modeltexmanualcode}
+% The legacy environment draws immediate TikZ. The new environment uses
+% the Basic view lifecycle and its validation phases. The diagram-local
+% palette is applied through the picture's monochrome option. Palette
+% aliases preserve the fills of the conventional SPEM symbols.
+%    \begin{modeltexmanualcode}
 \NewDocumentEnvironment{spemdiagram}{O{}}
   {\begin{tikzpicture}[node distance=10mm,#1]}
   {\end{tikzpicture}}
+\NewDocumentEnvironment{spemview}{O{}}
+  {\tikzset{monochrome/.code={\ModelTeXMonochrome
+     \colorlet{spemInk}{black}\colorlet{spemMethod}{white}%
+     \colorlet{spemWork}{white}\colorlet{spemPaper}{white}}}%
+   \begin{basicdiagram}[node distance=10mm,#1]}
+  {\end{basicdiagram}}
 \NewDocumentCommand\spemfit{O{\linewidth} m}{\diagramfit[#1]{#2}}
 
+%    \end{modeltexmanualcode}
+% A decorated SPEM element or workflow symbol registers its local identifier
+% while collecting. The node callback keeps options and title as tokens.
+% The same renderer can be invoked immediately in TikZ. Raw placement
+% dependencies remain in shape declaration order.
+%    \begin{modeltexmanualcode}
+\long\def\spem@shape#1#2{%
+  \ModelTeXIfCollectingTF{\ModelTeXStageNode{#1}{#2}}{#2}}
 \newcommand\spem@node[5]{%
-  \modeltexNode[#1,#3]{#4}{\textit{\scriptsize #2}\\#5}}
+  \spem@shape{#4}{\modeltexNode[#1,#3]{#4}{\textit{\scriptsize #2}\\#5}}}
 \NewDocumentCommand\SPEMTaskDefinition{O{} m m}
   {\spem@node{spem task definition}{task definition}{#1}{#2}{#3}}
 \NewDocumentCommand\SPEMRoleDefinition{O{} m m}
@@ -283,22 +337,56 @@
 \NewDocumentCommand\SPEMProcessComponentUse{O{} m m}
   {\spem@node{spem process component}{process component use}{#1}{#2}{#3}}
 \NewDocumentCommand\SPEMWorkProductPort{O{} m m}{%
-  \node[spem work product port,
-    label={above:{\scriptsize #3}},#1] (#2) {};}
+  \spem@shape{#2}{\node[spem work product port,
+    label={above:{\scriptsize #3}},#1] (#2) {};}}
 \NewDocumentCommand\SPEMWorkflowStart{O{} m}
-  {\node[spem workflow start,#1] (#2) {};}
+  {\spem@shape{#2}{\node[spem workflow start,#1] (#2) {};}}
 \NewDocumentCommand\SPEMWorkflowFinal{O{} m}
-  {\node[spem workflow final,#1] (#2) {};}
+  {\spem@shape{#2}{\node[spem workflow final,#1] (#2) {};}}
 \NewDocumentCommand\SPEMWorkflowDecision{O{} m}
-  {\node[spem workflow decision,#1] (#2) {};}
+  {\spem@shape{#2}{\node[spem workflow decision,#1] (#2) {};}}
 \NewDocumentCommand\SPEMWorkflowBar{O{} m}
-  {\node[spem workflow bar,#1] (#2) {};}
+  {\spem@shape{#2}{\node[spem workflow bar,#1] (#2) {};}}
 
+%    \end{modeltexmanualcode}
+% Existing documents specify fit members using consecutive parenthesized
+% names. A deferred breakdown translates this list for the shared group
+% validator without changing the original fit renderer. The fit callback
+% runs only after the contained activities have been drawn.
+%    \begin{modeltexmanualcode}
 \NewDocumentCommand\SPEMBreakdown{O{} m m m}{%
+  \ModelTeXIfCollectingTF
+    {\spem@stagebreakdown{#2}{#4}{\spem@drawbreakdown{#1}{#2}{#3}{#4}}}%
+    {\spem@drawbreakdown{#1}{#2}{#3}{#4}}}
+\ExplSyntaxOn
+\cs_new_protected:Npn \spem@stagebreakdown #1#2#3
+  {
+    \tl_set:Nn \l_tmpa_tl {#2}
+    \regex_replace_all:nnN { \) \s* \( } { , } \l_tmpa_tl
+    \regex_replace_once:nnN { \A \s* \( } {} \l_tmpa_tl
+    \regex_replace_once:nnN { \) \s* \Z } {} \l_tmpa_tl
+    \exp_args:NnV \ModelTeXStageGroup {#1} \l_tmpa_tl {#3}
+  }
+\ExplSyntaxOff
+\long\def\spem@drawbreakdown#1#2#3#4{%
   \begin{scope}[on background layer]
     \node[spem breakdown,fit={#4},label={above:{#3}},#1] (#2) {};
   \end{scope}}
+%    \end{modeltexmanualcode}
+% Every binary relation uses the same connector. The core checks the two
+% declared endpoints, resolves semantic port aliases and keeps the options
+% and edge label intact. Immediate TikZ keeps literal endpoints.
+%    \begin{modeltexmanualcode}
 \newcommand\spem@link[5]{%
+  \ModelTeXIfCollectingTF
+    {\ModelTeXStageConnection{#3,#4}{%
+       \begingroup
+       \ModelTeXResolveEndpoint\spem@source{#3}%
+       \ModelTeXResolveEndpoint\spem@target{#4}%
+       \spem@drawlink{#1}{#2}{\spem@source}{\spem@target}{#5}%
+       \endgroup}}
+    {\spem@drawlink{#1}{#2}{#3}{#4}{#5}}}
+\newcommand\spem@drawlink[5]{%
   \begingroup
   \tikzset{modeltex link/.append style={#1},
     modeltex label/.append style={fill=white}}
@@ -471,4 +559,202 @@
       \IfValueT{#5}{\\#5}}}}
 %</package>
 %    \end{modeltexmanualcode}
+% \iffalse
+%<*mono>
+\begin{spemview}[monochrome]
+  \SPEMOutput{review.east}{record.west}
+  \SPEMTaskUse{review}{Review the changes}
+  \SPEMRoleUse[above=8mm of review]{reviewer}{Reviewer}
+  \SPEMWorkProductUse[right=16mm of review]{record}{Review record}
+  \SPEMPerforms{reviewer.south}{review.north}
+\end{spemview}
+%</mono>
+% \fi
+% \iffalse
+%<*test>
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{modeltex-spem}
+\begin{document}
+\ifcsname spemview\endcsname\else
+  \PackageError{modeltex-spem-tests}{Missing deferred SPEM view}{}\fi
+\newcommand\AssertSPEMNode[1]{%
+  \ifcsname pgf@sh@ns@#1\endcsname\else
+    \PackageError{modeltex-spem-tests}{Missing node #1}{}\fi}
+\extractcolorspec{spemWork}\OriginalSPEMColor
+\begin{spemview}[monochrome]
+  \SPEMOutput{task.result}{artifact.west}
+  \SPEMTaskUse{task}{Inspect, review and report}
+  \SPEMElement[right=18mm of task]{Artifact}{artifact}{Review record}
+  \ModelTeXViewPort{task}{result}{east}
+  \SPEMBreakdown{work}{Review}{(task)(artifact)}
+  \ModelTeXViewAnnotation{\AssertSPEMNode{work}}
+\end{spemview}\par
+\extractcolorspec{spemWork}\ActualSPEMColor
+\ifx\OriginalSPEMColor\ActualSPEMColor\else
+  \PackageError{modeltex-spem-tests}{Monochrome state leaked}{}\fi
+\ExplSyntaxOn
+\msg_redirect_name:nnn {modeltex}{unknown-endpoint}{warning}
+\ExplSyntaxOff
+\newcount\SPEMInvalidRender
+\begin{spemview}
+  \SPEMTaskUse[execute at begin node={\global\advance\SPEMInvalidRender by 1}]{task}{Task}
+  \SPEMOutput{task}{missing}
+\end{spemview}\par
+\ifnum\SPEMInvalidRender=0\else
+  \PackageError{modeltex-spem-tests}{Invalid view drew a shape}{}\fi
+\begin{spemview}
+  \BasicNode{task}{A basic shape}
+  \SPEMWorkProductUse[right=15mm of task]{out}{Output}
+  \SPEMOutput{task.east}{out.west}
+\end{spemview}\par
+\begin{tikzpicture}
+  \SPEMActivity{task}{Immediate}
+  \AssertSPEMNode{task}
+\end{tikzpicture}
+\end{document}
+%</test>
+% \fi
+% \iffalse
+%<*ex-component-body>
+\begin{spemview}
+  \SPEMProcessComponent{prepare}{Prepare a release}
+  \SPEMProcessComponentUse[right=29mm of prepare]{review}{Review the release}
+  \SPEMWorkProductPort[at={(prepare.east)}]{provided}{}
+  \SPEMWorkProductPort[at={(review.west)}]{required}{}
+  \SPEMConnectPorts{provided.e}{required.w}[review packet]
+\end{spemview}
+%</ex-component-body>
+% \fi
+% \iffalse
+%<*ex-dependency-body>
+\begin{spemview}
+  \SPEMWorkProductUse{record}{Release record}
+  \SPEMWorkProductUse[right=23mm of record]{review}{Review record}
+  \SPEMWorkProductDependsOn{record.e}{review.w}
+\end{spemview}
+%</ex-dependency-body>
+% \fi
+% \iffalse
+%<*ex-method-body>
+\begin{spemview}
+  \SPEMElement{TaskDefinition}{task}{Review a patch}
+  \SPEMElement[at={(-3.4,-2)}]{Checklist}{check}{Review checklist}
+  \SPEMElement[at={(3.4,-2)}]{Step}{read}{Inspect the changes}
+  \SPEMElement[below=12mm of read]{Qualification}{qual}{Code review}
+  \SPEMElement[below=12mm of check]{ToolDefinition}{tool}{Diff viewer}
+\end{spemview}
+%</ex-method-body>
+% \fi
+% \iffalse
+%<*ex-profile-body>
+\begin{spemview}
+  \SPEMProfileElement{Activity}{prepare}{Prepare packet}
+  \SPEMProfileElement[right=37mm of prepare]{Activity}{review}{Review packet}
+  \SPEMProfileSequence{prepare.e}{review.w}[finishToStart]
+  \SPEMProfileElement[below=17mm of prepare]{MethodPlugin}{base}{Review method}
+  \SPEMProfileElement[below=17mm of review]{MethodPlugin}{release}{Release method}
+  \SPEMRelation{BasePlugin}{release.w}{base.e}
+\end{spemview}
+%</ex-profile-body>
+% \fi
+% \iffalse
+%<*ex-review-body>
+\begin{spemview}
+  \SPEMTaskUse{review}{Review the patch}
+  \SPEMRoleUse[above=11mm of review]{reviewer}{Reviewer}
+  \SPEMWorkProductUse[left=14mm of review]{patch}{Submitted patch}
+  \SPEMWorkProductUse[right=14mm of review]{record}{Review record}
+  \SPEMMilestone[below=11mm of review]{decision}{Decision recorded}
+  \SPEMBreakdown{review-process}{Code review}{(reviewer)(patch)(record)(decision)}
+  \SPEMPerforms[label pos=e]{reviewer.s}{review.n}
+  \SPEMInput{patch.e}{review.w}
+  \SPEMOutput{review.e}{record.w}
+  \SPEMSequence[label pos=e]{review.s}{decision.n}
+\end{spemview}
+%</ex-review-body>
+% \fi
+% \iffalse
+%<*ex-team-body>
+\begin{spemview}
+  \SPEMTeamProfile{team}{Release team}
+  \SPEMRoleUse[at={(-3,-2)}]{reviewer}{Reviewer}
+  \SPEMRoleUse[at={(3,-2)}]{owner}{Release owner}
+  \SPEMWorkProductUse[below=13mm of owner]{record}{Release record}
+  \SPEMTeamRole{team.s}{reviewer.n}
+  \SPEMTeamRole{team.s}{owner.n}
+  \SPEMResponsibleFor[label pos=e]{owner.s}{record.n}
+\end{spemview}
+%</ex-team-body>
+% \fi
+% \iffalse
+%<*ex-workflow-body>
+\begin{spemview}
+  \SPEMWorkflowStart{start}
+  \SPEMTaskUse[right=10mm of start]{review}{Review patch}
+  \SPEMWorkflowDecision[right=15mm of review]{decision}
+  \SPEMTaskUse[above right=11mm and 16mm of decision]{accept}{Record approval}
+  \SPEMTaskUse[below right=11mm and 16mm of decision]{revise}{Request changes}
+  \SPEMWorkflowFinal[right=14mm of accept]{approved}
+  \SPEMWorkflowFinal[right=14mm of revise]{changes}
+  \SPEMControlFlow{start.e}{review.w}
+  \SPEMControlFlow{review.e}{decision.w}
+  \SPEMControlFlow{decision.n}{accept.w}[accepted]
+  \SPEMControlFlow[label pos=s]{decision.s}{revise.w}[changes needed]
+  \SPEMControlFlow{accept.e}{approved.w}
+  \SPEMControlFlow{revise.e}{changes.w}
+\end{spemview}
+%</ex-workflow-body>
+% \fi
+% \iffalse
+%<*demo>
+\documentclass[a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{modeltex-spem}
+\begin{document}
+\section*{Code review process}
+\noindent\spemfit{\input{examples/review-body.tex}}
+
+\section*{Reusable method content}
+\noindent\spemfit{%
+  \begin{spemdiagram}
+    \SPEMTaskUse{review}{Review patch A}
+    \SPEMTaskDefinition[right=15mm of review]{task}{Review a patch}
+    \SPEMRoleDefinition[below=10mm of task]{role}{Reviewer}
+    \SPEMWorkProductDefinition[below=10mm of review]{record}{Review record}
+    \SPEMTrace{review.e}{task.w}
+  \end{spemdiagram}}
+\newpage
+\section*{Team profile and responsibilities}
+\noindent\spemfit{\input{examples/team-body.tex}}
+
+\section*{Product dependency}
+\noindent\spemfit{\input{examples/dependency-body.tex}}
+
+\section*{Phase and iteration}
+\noindent\spemfit{%
+  \begin{spemdiagram}
+    \SPEMIteration{iteration}{Release candidate}
+    \SPEMPhase[right=13mm of iteration]{phase}{Release preparation}
+    \SPEMActivity[below=11mm of iteration]{review}{Code review}
+    \SPEMBreakdown{delivery}{Delivery process}{(iteration)(phase)(review)}
+  \end{spemdiagram}}
+\newpage
+\section*{Process component assembly}
+\noindent\spemfit{\input{examples/component-body.tex}}
+
+\section*{Method content library}
+\noindent\spemfit{\input{examples/method-body.tex}}
+
+\section*{Profile notation}
+\noindent\spemfit{\input{examples/profile-body.tex}}
+
+\newpage
+\section*{Review workflow}
+\noindent\spemfit{\input{examples/workflow-body.tex}}
+\end{document}
+%</demo>
+% \fi
 \endinput
